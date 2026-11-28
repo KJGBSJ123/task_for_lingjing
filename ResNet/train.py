@@ -95,7 +95,7 @@ def train_model(model,train_loader,val_loader,epochs):
         print(f"Time taken:{time_use:.4f}seconds")
 
         model.load_state_dict(best_model)
-    torch.save(model.state_dict(),"Model/best_model.pth")
+    torch.save(best_model,"Model/best_model.pth")
     train_process = pd.DataFrame(data={"epoch":range(epochs),
                                            "train_loss":train_loss_all,
                                            "train_acc":train_acc,
@@ -104,7 +104,23 @@ def train_model(model,train_loader,val_loader,epochs):
                                            })
     return train_process
 
-
+def matplot_acc_loss(train_process):
+    plt.figure(figsize=(10,5))
+    plt.subplot(1,2,1)
+    plt.plot(train_process["epoch"],train_process["train_loss"],label="train")
+    plt.plot(train_process["epoch"], train_process["val_loss"], label="val")
+    plt.legend()
+    plt.xlabel("Epoch")
+    plt.ylabel("Accuracy")
+def matplot_loss_acc(train_process):
+    plt.figure(figsize=(10,5))
+    plt.subplot(1,2,2)
+    plt.plot(train_process["epoch"],train_process["train_acc"],label="train")
+    plt.plot(train_process["epoch"], train_process["val_acc"], label="val")
+    plt.legend()
+    plt.xlabel("Epoch")
+    plt.ylabel("Loss")
+    plt.show()
 if __name__=="__main__":
     flag = torch.cuda.is_available()
     print(flag)
@@ -118,5 +134,7 @@ if __name__=="__main__":
     cuda_version = torch.version.cuda
     print("CUDA version:", cuda_version)
     train_loader,val_loader=train_val_data()
-    train_model(ResNet(),train_loader,val_loader,20)
+    train_process=train_model(ResNet(),train_loader,val_loader,10)
+    matplot_acc_loss(train_process)
+    matplot_loss_acc(train_process)
 
