@@ -259,3 +259,23 @@ if __name__=="__main__":
 - 增加了测试代码[ResNet/test.py](ResNet/test.py)
 - 可以测试训练好的模型，会输出每次的预测值与真实值
 - 同时，更新了训练代码，现在可以生成准确率和损失折线图了
+- 
+```
+def matplot_acc_loss(train_process):
+    plt.figure(figsize=(10,5))
+    plt.subplot(1,2,1)#分成1行2列，在左边
+    plt.plot(train_process["epoch"],train_process["train_loss"],label="train")
+    plt.plot(train_process["epoch"], train_process["val_loss"], label="val")
+    plt.legend()
+    plt.xlabel("Epoch")
+    plt.ylabel("Accuracy")
+def matplot_loss_acc(train_process):
+    plt.figure(figsize=(10,5))
+    plt.subplot(1,2,2)#分成1行2列，在右边
+    plt.plot(train_process["epoch"],train_process["train_acc"],label="train")
+    plt.plot(train_process["epoch"], train_process["val_acc"], label="val")
+    plt.legend()
+    plt.xlabel("Epoch")
+    plt.ylabel("Loss")
+    plt.show()
+```
